@@ -1,0 +1,34 @@
+﻿@page
+@model UnitControl.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Вхід";
+}
+
+<h1>Вхід</h1>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Email" class="form-label">Електронна пошта</label>
+        <input asp-for="Input.Email" class="form-control" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Password" class="form-label">Пароль</label>
+        <input asp-for="Input.Password" class="form-control" type="password" />
+        <span asp-validation-for="Input.Password" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Input.RememberMe" class="form-check-input" />
+        <label asp-for="Input.RememberMe" class="form-check-label">Запам'ятати мене</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Увійти</button>
+    <a asp-page="/Account/Register" class="btn btn-link">Реєстрація</a>
+</form>
+
+<partial name="_ValidationScriptsPartial" />

@@ -1,0 +1,36 @@
+﻿@page
+@model UnitControl.Pages.AboutProjectModel
+@{
+    ViewData["Title"] = "Про проєкт";
+}
+
+<div class="about-container mt-4">
+    <h1>Про проєкт UnitControl</h1>
+
+    <p>Це навчальний веб‑проєкт для обліку товарів на складі. Мета — продемонструвати CRUD для основних сутностей, роботу з базою даних PostgreSQL, авторизацію через ASP.NET Identity та розділення функціоналу за Features.</p>
+
+    <h3>Короткий опис функціоналу</h3>
+    <ul>
+        <li>Керування товарами: створення, перегляд, редагування, видалення.</li>
+        <li>Справочники: категорії, постачальники, локації.</li>
+        <li>Аутентифікація.</li>
+        <li>Обробка транзакцій інвентаризації (запаси, поповнення, списання).</li>
+    </ul>
+
+    <h3>Моделі (коротко)</h3>
+    <ul>
+        <li><strong>Product</strong> — товар (Name, SKU, UnitPrice, QuantityOnHand, CategoryId, SupplierId, LocationId)</li>
+        <li><strong>Category</strong> — категорія товару (Name, ParentCategoryId)</li>
+        <li><strong>Supplier</strong> — постачальник (Name, ContactEmail)</li>
+        <li><strong>Location</strong> — локація/місце зберігання (Code, Description)</li>
+        <li><strong>InventoryTransaction</strong> — запис транзакції (ProductId, QuantityChange, Date, Note)</li>
+    </ul>
+
+    <h3>Технології</h3>
+    <ul>
+        <li>ASP.NET Core Razor Pages</li>
+        <li>Entity Framework Core (Npgsql для PostgreSQL)</li>
+        <li>ASP.NET Core Identity (авторизація та ролі)</li>
+        <li>Docker Compose (опціонально) — для запуску локальної PostgreSQL</li>
+    </ul>
+</div>

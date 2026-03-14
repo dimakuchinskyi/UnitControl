@@ -1,0 +1,13 @@
+﻿@page "/Categories/Details/{id:guid}"
+@model UnitControl.Pages.Categories.DetailsModel
+@{
+    ViewData["Title"] = "Деталі категорії";
+}
+
+<h1>Деталі категорії</h1>
+
+<div>
+    <h3>@Model.Category?.Name</h3>
+    <a asp-area="" asp-page="/Categories/Index" class="btn btn-secondary">Назад</a>
+    <a asp-area="" asp-page="/Categories/Edit" asp-route-id="@Model.Category?.Id" class="btn btn-primary">Змінити</a>
+</div>

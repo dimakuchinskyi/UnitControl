@@ -1,0 +1,62 @@
+﻿@page "/Products/Create"
+@using UnitControl.Pages.Products
+@model CreateModel
+@{
+    ViewData["Title"] = "Додати товар";
+}
+
+<h1>Додати товар</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Product.Name" class="form-label">Назва</label>
+        <input asp-for="Product.Name" class="form-control" />
+        <span asp-validation-for="Product.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.SKU" class="form-label">Артикул</label>
+        <input asp-for="Product.SKU" class="form-control" />
+        <span asp-validation-for="Product.SKU" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.UnitPrice" class="form-label">Ціна</label>
+        <input asp-for="Product.UnitPrice" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Product.UnitPrice" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.QuantityOnHand" class="form-label">Кількість</label>
+        <input asp-for="Product.QuantityOnHand" class="form-control" type="number" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Категорія</label>
+        <select asp-for="Product.CategoryId" class="form-select" asp-items="Model.CategoryOptions">
+            <option value="">-- Оберіть категорію --</option>
+        </select>
+        <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Постачальник</label>
+        <select asp-for="Product.SupplierId" class="form-select" asp-items="Model.SupplierOptions">
+            <option value="">-- Оберіть постачальника --</option>
+        </select>
+        <span asp-validation-for="Product.SupplierId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Локація</label>
+        <select asp-for="Product.LocationId" class="form-select" asp-items="Model.LocationOptions">
+            <option value="">-- Оберіть локацію --</option>
+        </select>
+        <span asp-validation-for="Product.LocationId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-area="" asp-page="/Products/Index" class="btn btn-secondary">Назад</a>
+</form>
+
+<partial name="_ValidationScriptsPartial" />

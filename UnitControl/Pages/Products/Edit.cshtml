@@ -1,0 +1,76 @@
+﻿@page "/Products/Edit/{id:guid}"
+@model UnitControl.Pages.Products.EditModel
+@{
+    ViewData["Title"] = "Редагувати товар";
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Головна</a></li>
+            <li class="breadcrumb-item"><a asp-area="" asp-page="/Products/Index">Товари</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Редагувати</li>
+        </ol>
+    </nav>
+
+    <div class="card">
+        <div class="card-body">
+            <h1 class="card-title mb-3">Редагувати товар</h1>
+
+            <form method="post">
+                <input type="hidden" asp-for="Product.Id" />
+                <div class="mb-3">
+                    <label asp-for="Product.Name" class="form-label">Назва</label>
+                    <input asp-for="Product.Name" class="form-control" />
+                    <span asp-validation-for="Product.Name" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Product.SKU" class="form-label">Артикул</label>
+                    <input asp-for="Product.SKU" class="form-control" />
+                    <span asp-validation-for="Product.SKU" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Product.UnitPrice" class="form-label">Ціна</label>
+                    <input asp-for="Product.UnitPrice" class="form-control" />
+                    <span asp-validation-for="Product.UnitPrice" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Product.QuantityOnHand" class="form-label">Кількість</label>
+                    <input asp-for="Product.QuantityOnHand" class="form-control" />
+                    <span asp-validation-for="Product.QuantityOnHand" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Категорія</label>
+                    <select asp-for="Product.CategoryId" class="form-select" asp-items="Model.CategoryOptions">
+                        <option value="">-- Оберіть категорію --</option>
+                    </select>
+                    <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Постачальник</label>
+                    <select asp-for="Product.SupplierId" class="form-select" asp-items="Model.SupplierOptions">
+                        <option value="">-- Оберіть постачальника --</option>
+                    </select>
+                    <span asp-validation-for="Product.SupplierId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Локація</label>
+                    <select asp-for="Product.LocationId" class="form-select" asp-items="Model.LocationOptions">
+                        <option value="">-- Оберіть локацію --</option>
+                    </select>
+                    <span asp-validation-for="Product.LocationId" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Зберегти</button>
+                    <a asp-area="" asp-page="/Products/Index" class="btn btn-secondary">Назад</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <partial name="_ValidationScriptsPartial" />
+</div>

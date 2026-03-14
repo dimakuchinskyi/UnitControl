@@ -1,0 +1,21 @@
+﻿@page "/Categories/Edit/{id:guid}"
+@model UnitControl.Pages.Categories.EditModel
+@{
+    ViewData["Title"] = "Змінити категорію";
+}
+
+<h1>Змінити категорію</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Category.Id" />
+    <div class="mb-3">
+        <label asp-for="Category.Name" class="form-label">Назва</label>
+        <input asp-for="Category.Name" class="form-control" />
+        <span asp-validation-for="Category.Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-area="" asp-page="/Categories/Index" class="btn btn-secondary">Назад</a>
+</form>
+
+<partial name="_ValidationScriptsPartial" />

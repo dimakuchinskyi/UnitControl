@@ -1,0 +1,25 @@
+﻿@page
+@model UnitControl.Pages.Locations.CreateModel
+@{
+    ViewData["Title"] = "Додати локацію";
+}
+
+<h1>Додати локацію</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Location.Code" class="form-label">Код</label>
+        <input asp-for="Location.Code" class="form-control" />
+        <span asp-validation-for="Location.Code" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Location.Description" class="form-label">Опис</label>
+        <input asp-for="Location.Description" class="form-control" />
+        <span asp-validation-for="Location.Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-area="" asp-page="/Locations/Index" class="btn btn-secondary">Назад</a>
+</form>
+
+<partial name="_ValidationScriptsPartial" />

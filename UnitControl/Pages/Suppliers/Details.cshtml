@@ -1,0 +1,14 @@
+﻿@page "/Suppliers/Details/{id:guid}"
+@model UnitControl.Pages.Suppliers.DetailsModel
+@{
+    ViewData["Title"] = "Деталі постачальника";
+}
+
+<h1>Деталі постачальника</h1>
+
+<div>
+    <h3>@Model.Supplier?.Name</h3>
+    <p>@Model.Supplier?.ContactEmail</p>
+    <a asp-area="" asp-page="/Suppliers/Index" class="btn btn-secondary">Назад</a>
+    <a asp-area="" asp-page="/Suppliers/Edit" asp-route-id="@Model.Supplier?.Id" class="btn btn-primary">Змінити</a>
+</div>

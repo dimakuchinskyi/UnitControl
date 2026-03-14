@@ -1,0 +1,33 @@
+﻿@page "/Products/Details/{id:guid}"
+@model UnitControl.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = "Деталі товару";
+}
+
+<h1>Деталі товару</h1>
+
+<div>
+    <h3>@Model.Product?.Name</h3>
+    <dl class="row">
+        <dt class="col-sm-2">Артикул</dt>
+        <dd class="col-sm-10">@Model.Product?.SKU</dd>
+
+        <dt class="col-sm-2">Ціна</dt>
+        <dd class="col-sm-10">@Model.Product?.UnitPrice.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("uk-UA"))</dd>
+
+        <dt class="col-sm-2">Кількість</dt>
+        <dd class="col-sm-10">@Model.Product?.QuantityOnHand</dd>
+
+        <dt class="col-sm-2">Категорія</dt>
+        <dd class="col-sm-10">@Model.Product?.Category?.Name</dd>
+
+        <dt class="col-sm-2">Постачальник</dt>
+        <dd class="col-sm-10">@Model.Product?.Supplier?.Name</dd>
+
+        <dt class="col-sm-2">Локація</dt>
+        <dd class="col-sm-10">@Model.Product?.Location?.Code</dd>
+    </dl>
+
+    <a asp-page="Edit" asp-route-id="@Model.Product.Id" class="btn btn-primary">Змінити</a>
+    <a asp-area="" asp-page="/Products/Index" class="btn btn-secondary">Назад до списку</a>
+</div>

@@ -1,0 +1,27 @@
+﻿@page "/Suppliers/Edit/{id:guid}"
+@model UnitControl.Pages.Suppliers.EditModel
+@{
+    ViewData["Title"] = "Змінити постачальника";
+}
+
+<h1>Змінити постачальника</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Supplier.Id" />
+    <div class="mb-3">
+        <label asp-for="Supplier.Name" class="form-label">Назва</label>
+        <input asp-for="Supplier.Name" class="form-control" />
+        <span asp-validation-for="Supplier.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Supplier.ContactEmail" class="form-label">Електронна пошта</label>
+        <input asp-for="Supplier.ContactEmail" class="form-control" />
+        <span asp-validation-for="Supplier.ContactEmail" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-area="" asp-page="/Suppliers/Index" class="btn btn-secondary">Назад</a>
+</form>
+
+<partial name="_ValidationScriptsPartial" />

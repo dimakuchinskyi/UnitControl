@@ -1,0 +1,14 @@
+﻿@page "/Locations/Details/{id:guid}"
+@model UnitControl.Pages.Locations.DetailsModel
+@{
+    ViewData["Title"] = "Деталі локації";
+}
+
+<h1>Деталі локації</h1>
+
+<div>
+    <h3>@Model.Location?.Code</h3>
+    <p>@Model.Location?.Description</p>
+    <a asp-area="" asp-page="/Locations/Index" class="btn btn-secondary">Назад</a>
+    <a asp-area="" asp-page="/Locations/Edit" asp-route-id="@Model.Location?.Id" class="btn btn-primary">Змінити</a>
+</div>

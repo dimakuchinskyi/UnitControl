@@ -1,0 +1,17 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using UnitControl.Models
+@inject SignInManager<UnitControl.Models.ApplicationUser> SignInManager
+@inject UserManager<UnitControl.Models.ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" method="post" class="d-inline">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-link nav-link">Вихід</button>
+    </form>
+}
+else
+{
+    <a asp-area="Identity" asp-page="/Account/Login" class="nav-link">Вхід</a>
+    <a asp-area="Identity" asp-page="/Account/Register" class="nav-link">Реєстрація</a>
+}

@@ -1,10 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿﻿using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using UnitControl.Models;
+using Microsoft.Extensions.Logging;
 
 namespace UnitControl.Areas.Identity.Pages.Account
 {
@@ -12,10 +13,12 @@ namespace UnitControl.Areas.Identity.Pages.Account
     public class LoginModel : PageModel
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly ILogger<LoginModel> _logger;
 
-        public LoginModel(SignInManager<ApplicationUser> signInManager)
+        public LoginModel(SignInManager<ApplicationUser> signInManager, ILogger<LoginModel> logger)
         {
             _signInManager = signInManager;
+            _logger = logger;
         }
 
         [BindProperty]
@@ -43,6 +46,8 @@ namespace UnitControl.Areas.Identity.Pages.Account
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
+            _logger.LogDebug("Login OnPostAsync invoked. Form keys: {Keys}", Request?.Form?.Keys);
+
             returnUrl = returnUrl ?? Url.Content("~/");
 
             if (Input == null) Input = new InputModel();
@@ -68,14 +73,22 @@ namespace UnitControl.Areas.Identity.Pages.Account
 
             TryValidateModel(Input, "Input");
 
-            if (!ModelState.IsValid) return Page();
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("Login model state invalid: {Errors}", ModelState);
+                return Page();
+            }
+
+            _logger.LogDebug("Attempting sign in for {Email}, RememberMe={RememberMe}", Input.Email, Input.RememberMe);
 
             var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
             if (result.Succeeded)
             {
+                _logger.LogInformation("User {Email} logged in.", Input.Email);
                 return LocalRedirect(returnUrl);
             }
 
+            _logger.LogWarning("Failed login attempt for {Email}", Input.Email);
             ModelState.AddModelError(string.Empty, "Невірний логін або пароль.");
             return Page();
         }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UnitControl")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5b92cc6b5e88b55128137ec410e1c68b25715359")]
 [assembly: System.Reflection.AssemblyProductAttribute("UnitControl")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UnitControl")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
